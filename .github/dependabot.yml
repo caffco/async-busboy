@@ -9,9 +9,16 @@ updates:
       timezone: 'Europe/Madrid'
     assignees:
       - 'Sumolari'
-    reviewers:
-      - 'Sumolari'
     open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      npm-version:
+        applies-to: version-updates
+        patterns:
+          - '*'
     commit-message:
       prefix: 'chore'
       prefix-development: 'chore'
