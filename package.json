@@ -18,8 +18,8 @@
     "url": "https://github.com/caffco/async-busboy"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
-    "watch": "npm run build -- --watch src",
+    "build": "tsup src/index.ts --format cjs,esm --clean && tsc",
+    "watch": "tsup src/index.ts --format cjs,esm --watch src",
     "prepublishOnly": "npm run build",
     "test": "vitest",
     "coverage": "npm test -- --coverage",
@@ -32,17 +32,17 @@
   "contributors": ["Emanuel Chappat <emmanuel.chappat@gmail.com>"],
   "license": "MIT",
   "dependencies": {
-    "@types/busboy": "^1.5.4",
+    "@types/busboy": "^1.5.5",
     "busboy": "^1.6.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.1.3",
-    "@types/node": "^24.1.0",
-    "@vitest/coverage-v8": "^5.0.0",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.2",
-    "tsup": "^8.5.0",
-    "typescript": "^5.9.2",
-    "vitest": "^5.0.0"
+    "lint-staged": "^17.7.0",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

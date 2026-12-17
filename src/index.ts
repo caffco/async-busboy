@@ -16,7 +16,7 @@ interface AsyncBusboyConfig extends BusboyConfig {
 
 interface ReadStreamWithMetadata extends ReadStream {
   fieldname: string;
-  filename: string;
+  filename: string | undefined;
   transferEncoding: string;
   encoding: string;
   mimeType: string;
@@ -154,16 +154,10 @@ const onFileFactory =
   (
     filePromises: Array<Promise<ReadStreamWithMetadata>>,
   ): BusboyEvents['file'] =>
-  (
-    fieldname,
-    file: Parameters<BusboyEvents['file']>[1] & {
-      tmpName: string;
-    },
-    info,
-  ) => {
+  (fieldname, file, info) => {
     const tmpName =
       Math.random().toString(16).substring(2) + '-' + info.filename;
-    file.tmpName = tmpName;
+    Object.assign(file, { tmpName });
     const saveTo = path.join(os.tmpdir(), path.basename(tmpName));
     const writeStream = fs.createWriteStream(saveTo);
 
@@ -244,11 +238,11 @@ const objectFromBluePrint = <T>(arr: Array<string>, value: T): object =>
  * @param obj Object to be merged into `target`
  * @param target The field object that will be modified
  */
-const reconcile = (obj: object, target: object): void => {
+const reconcile = (obj: object, target: Record<string, unknown>): void => {
   const [[key, val]] = Object.entries(obj);
 
   if (hasOwnProp(target, key)) {
-    reconcile(val, target[key]);
+    reconcile(val, target[key] as Record<string, unknown>);
   } else {
     target[key] = val;
   }
