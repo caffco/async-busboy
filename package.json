@@ -25,7 +25,8 @@
     "coverage": "npm test -- --coverage",
     "lint": "biome check --write .",
     "format": "biome format --write .",
-    "prepare": "husky install"
+    "prepare": "husky",
+    "release": "GITHUB_TOKEN=\"$(gh auth token)\" release-it"
   },
   "keywords": ["koa", "multipart", "form", "file-upload"],
   "author": "Lluís Ulzurrun de Asanza i Sàez <me@llu.is>",
@@ -37,10 +38,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@release-it/conventional-changelog": "^12.0.2",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
+    "release-it": "^21.3.0",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
