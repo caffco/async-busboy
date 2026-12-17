@@ -1,3 +1,11 @@
+# Changelog
+
+## 3.1.0 (2026-12-17)
+
+### Features
+
+* migrate from ESLint/Prettier to Biome ([#487](https://github.com/caffco/async-busboy/issues/487)) ([7469724](https://github.com/caffco/async-busboy/commit/7469724dc2699a0fe9046ad188b11e339e72a475))
+
 # 3.0.2
 
 Fixed:
